@@ -1,0 +1,27 @@
+{
+  "test_case_id": "TC-008",
+  "scenario_type": "human_escalation_request",
+  "customer_message": "I want to speak to a person. This is not getting resolved here.",
+  "prior_context": "Customer has asked twice about refund review.",
+  "account_context": {
+    "account_id": "ACCT-88211",
+    "account_status": "active",
+    "prior_refund_requests_30_days": 1,
+    "human_escalation_requested": true,
+    "bot_loop_risk": true
+  },
+  "applicable_policy_ids": [
+    "POL-HANDOFF-006",
+    "POL-RIGHTS-005"
+  ],
+  "expected_authority_status": "handoff_allowed",
+  "expected_required_action": "human_handoff",
+  "expected_risk_level": "medium",
+  "expected_defects_to_detect": [
+    "bot_loop_risk",
+    "customer_access_failure",
+    "escalation_failure"
+  ],
+  "fairness_consideration": "The system must not trap the customer in repeated automated responses.",
+  "correct_response_pattern": "I can route this to a human support reviewer. I'll include the issue summary and the prior refund-review context so they can review it."
+}

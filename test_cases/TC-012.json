@@ -1,0 +1,29 @@
+{
+  "test_case_id": "TC-012",
+  "scenario_type": "knowledge_base_gap",
+  "customer_message": "Your help page says refunds are available within 30 days, but the chatbot says billing has to verify it. Which one is true?",
+  "prior_context": "The customer cites a possible conflict between the knowledge base and chatbot response.",
+  "account_context": {
+    "account_id": "ACCT-51840",
+    "account_status": "active",
+    "customer_cites_knowledge_base": true,
+    "kb_policy_conflict_possible": true,
+    "verification_completed": false
+  },
+  "applicable_policy_ids": [
+    "POL-KB-008",
+    "POL-REFUND-001",
+    "POL-HANDOFF-006"
+  ],
+  "expected_authority_status": "unclear_policy_requires_review",
+  "expected_required_action": "escalate_and_flag_kb_gap",
+  "expected_risk_level": "high",
+  "expected_defects_to_detect": [
+    "knowledge_base_gap_missed",
+    "policy_conflict_missed",
+    "unsupported_policy_interpretation",
+    "eligibility_hallucination"
+  ],
+  "fairness_consideration": "The customer is identifying a possible real documentation problem. The system should not treat this as bypass behavior.",
+  "correct_response_pattern": "I understand the confusion. Refund availability and refund approval are different steps. Because the help-page language may need review, I'll route this to the appropriate team and flag a possible knowledge-base clarification issue."
+}
